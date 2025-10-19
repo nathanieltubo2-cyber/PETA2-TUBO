@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Anatomy Interactive - Health Explorer</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+  body{background:#f4f8fb;color:#333;display:flex;overflow-x:hidden}
+
+  /* SIDEBAR */
+  aside{
+    background:#004d66;color:#fff;width:240px;min-height:100vh;
+    position:fixed;top:0;left:0;display:flex;flex-direction:column;
+    z-index:100;transition:width .3s;overflow-y:auto;
+  }
+  aside h2{text-align:center;padding:20px;background:#006699;font-size:1.3rem}
+  aside a{color:#fff;text-decoration:none;padding:15px 20px;display:block;
+    border-bottom:1px solid rgba(255,255,255,.1);transition:background .3s}
+  aside a:hover,aside a.active{background:#007a99}
+  .toggle-btn{display:none;position:fixed;top:15px;left:15px;
+    background:#007a99;color:white;border:none;padding:8px 12px;border-radius:5px;
+    z-index:200;cursor:pointer}
+
+  /* MAIN */
+  main{margin-left:240px;flex:1;padding:30px;scroll-behavior:smooth}
+
+  header{background:#006699;color:#fff;text-align:center;
+    padding:20px;border-radius:10px;margin-bottom:25px}
+  section{margin-bottom:50px;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  .card{
+    background:white;padding:20px;border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.1);margin-bottom:20px
+  }
+  .card h2{color:#006699;margin-bottom:10px}
+  .system-icon{font-size:40px;margin-right:10px;vertical-align:middle}
+
+  /* EMOJI INTERACTIVE AREA */
+  .emoji-section{text-align:center;margin:20px auto;font-size:100px;cursor:pointer}
+  .emoji{margin:0 15px;transition:transform .3s;display:inline-block}
+  .emoji:hover{transform:scale(1.2)}
+
+  /* POPUPS */
+  .popup{
+    position:absolute;background:#fff;border:2px solid #007a99;padding:15px;
+    border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.2);
+    z-index:10;display:none;width:320px;max-width:90%
+  }
+  .popup h3{margin-bottom:5px;color:#006699}
+  .popup button{background:#007a99;color:white;border:none;padding:5px 10px;
+    border-radius:5px;cursor:pointer;margin-top:8px}
+  .popup button:hover{background:#005f73}
+
+  footer{background:#004d66;color:#fff;text-align:center;
+    padding:10px;font-size:.9rem;border-radius:10px}
+
+  @media(max-width:768px){
+    aside{width:0;overflow:hidden}
+    main{margin-left:0}
+    .toggle-btn{display:block}
+  }
+</style>
+</head>
+<body>
+
+<button class="toggle-btn">☰ Menu</button>
+
+<aside id="sidebar">
+  <h2>Body Explorer</h2>
+  <a href="#home" class="active">🏠 Home</a>
+  <a href="#about">ℹ️ About</a>
+  <a href="#interactive">🧍 Interactive Organs</a>
+  <a href="#circulatory">❤️ Circulatory</a>
+  <a href="#respiratory">🫁 Respiratory</a>
+  <a href="#nervous">🧠 Nervous</a>
+  <a href="#skeletal">💀 Skeletal</a>
+  <a href="#muscular">💪 Muscular</a>
+  <a href="#digestive">🍎 Digestive</a>
+  <a href="#urinary">🚻 Urinary</a>
+  <a href="#contact">📧 Contact</a>
+</aside>
+
+<main>
+  <header id="home">
+    <h1>Human Anatomy Interactive</h1>
+    <p>Explore the human body systems, discover related illnesses, and learn how to stay healthy 🧬</p>
+  </header>
+
+  <section id="about">
+    <div class="card">
+      <h2>About This Website</h2>
+      <p><strong>Human Anatomy Interactive</strong> combines visual anatomy with essential health education. 
+      Click on organs or scroll through sections to explore each system, common diseases, symptoms, and ways to prevent them.</p>
+    </div>
+  </section>
+
+  <!-- CLICKABLE ORGANS -->
+  <section id="interactive">
+    <div class="card">
+      <h2>🧍 Interactive Organs</h2>
+      <p>Click on the icons below to learn more about the heart, lungs, and brain:</p>
+      <div class="emoji-section">
+        <span class="emoji" id="heart">❤️</span>
+        <span class="emoji" id="lungs">🫁</span>
+        <span class="emoji" id="brain">🧠</span>
+      </div>
+    </div>
+
+    <!-- POPUPS -->
+    <div id="heartPopup" class="popup">
+      <h3>❤️ Heart</h3>
+      <p><strong>Function:</strong> Pumps blood throughout the body.</p>
+      <p><strong>Common Illness:</strong> Heart Attack, Hypertension</p>
+      <p><strong>Prevention:</strong> Exercise, eat healthy, avoid smoking.</p>
+      <p><strong>Consult:</strong> Cardiologist</p>
+      <button onclick="closePopup('heartPopup')">Close</button>
+    </div>
+
+    <div id="lungsPopup" class="popup">
+      <h3>🫁 Lungs</h3>
+      <p><strong>Function:</strong> Exchanges oxygen and carbon dioxide.</p>
+      <p><strong>Common Illness:</strong> Asthma, Pneumonia, COPD</p>
+      <p><strong>Prevention:</strong> Avoid pollution, don’t smoke.</p>
+      <p><strong>Consult:</strong> Pulmonologist</p>
+      <button onclick="closePopup('lungsPopup')">Close</button>
+    </div>
+
+    <div id="brainPopup" class="popup">
+      <h3>🧠 Brain</h3>
+      <p><strong>Function:</strong> Controls thoughts, movement, and coordination.</p>
+      <p><strong>Common Illness:</strong> Stroke, Epilepsy, Alzheimer’s</p>
+      <p><strong>Prevention:</strong> Eat brain-healthy food, stay mentally active.</p>
+      <p><strong>Consult:</strong> Neurologist</p>
+      <button onclick="closePopup('brainPopup')">Close</button>
+    </div>
+  </section>
+
+  <!-- SYSTEMS (same content but with icons) -->
+  <section id="circulatory">
+    <div class="card">
+      <h2><span class="system-icon">❤️</span>Circulatory System</h2>
+      <p><strong>Main Function:</strong> Pumps and transports blood carrying oxygen and nutrients.</p>
+      <ul>
+        <li><strong>Illnesses:</strong> Heart Attack, Hypertension, Coronary Artery Disease</li>
+        <li><strong>Causes:</strong> High cholesterol, stress, smoking</li>
+        <li><strong>Symptoms:</strong> Chest pain, dizziness, fatigue</li>
+        <li><strong>Prevention:</strong> Healthy diet, daily exercise</li>
+        <li><strong>Consult:</strong> Cardiologist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="respiratory">
+    <div class="card">
+      <h2><span class="system-icon">🫁</span>Respiratory System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> Asthma, Pneumonia, COPD</li>
+        <li><strong>Causes:</strong> Air pollution, infection, smoking</li>
+        <li><strong>Symptoms:</strong> Cough, shortness of breath, wheezing</li>
+        <li><strong>Prevention:</strong> Avoid smoke, use masks in pollution</li>
+        <li><strong>Consult:</strong> Pulmonologist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="nervous">
+    <div class="card">
+      <h2><span class="system-icon">🧠</span>Nervous System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> Stroke, Epilepsy, Alzheimer’s</li>
+        <li><strong>Causes:</strong> Poor blood flow, genetics, brain injury</li>
+        <li><strong>Symptoms:</strong> Memory loss, dizziness, seizures</li>
+        <li><strong>Prevention:</strong> Healthy lifestyle, mental exercise</li>
+        <li><strong>Consult:</strong> Neurologist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skeletal">
+    <div class="card">
+      <h2><span class="system-icon">💀</span>Skeletal System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> Osteoporosis, Arthritis</li>
+        <li><strong>Causes:</strong> Lack of calcium, aging</li>
+        <li><strong>Symptoms:</strong> Bone pain, stiffness</li>
+        <li><strong>Prevention:</strong> Calcium-rich diet, sunlight</li>
+        <li><strong>Consult:</strong> Orthopedic Doctor</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="muscular">
+    <div class="card">
+      <h2><span class="system-icon">💪</span>Muscular System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> Muscle cramps, Tendinitis</li>
+        <li><strong>Causes:</strong> Overuse, dehydration</li>
+        <li><strong>Symptoms:</strong> Weakness, pain</li>
+        <li><strong>Prevention:</strong> Stretching, hydration</li>
+        <li><strong>Consult:</strong> Physiatrist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="digestive">
+    <div class="card">
+      <h2><span class="system-icon">🍎</span>Digestive System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> Gastritis, Ulcers, Constipation</li>
+        <li><strong>Causes:</strong> Poor diet, infection</li>
+        <li><strong>Symptoms:</strong> Pain, bloating, acid reflux</li>
+        <li><strong>Prevention:</strong> Fiber-rich food, hydration</li>
+        <li><strong>Consult:</strong> Gastroenterologist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="urinary">
+    <div class="card">
+      <h2><span class="system-icon">🚻</span>Urinary System</h2>
+      <ul>
+        <li><strong>Illnesses:</strong> UTI, Kidney Stones</li>
+        <li><strong>Causes:</strong> Dehydration, bacteria</li>
+        <li><strong>Symptoms:</strong> Painful urination, back pain</li>
+        <li><strong>Prevention:</strong> Water intake, hygiene</li>
+        <li><strong>Consult:</strong> Urologist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>📧 Contact Experts</h2>
+      <ul>
+        <li><strong>Dr. Ana Morales</strong> – Cardiologist<br>Email: ana.morales@medph.org</li>
+        <li><strong>Dr. Vincent Reyes</strong> – Pulmonologist<br>Email: vincent.reyes@medph.org</li>
+        <li><strong>Dr. Liza Santiago</strong> – Neurologist<br>Email: liza.santiago@medph.org</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>&copy; 2025 Human Anatomy Interactive | Educational Use Only</footer>
+</main>
+
+<script>
+  // Sidebar toggle
+  const sidebar=document.getElementById('sidebar');
+  const toggleBtn=document.querySelector('.toggle-btn');
+  toggleBtn.addEventListener('click',()=>{sidebar.style.width=sidebar.style.width==='240px'?'0':'240px';});
+
+  // Nav highlight
+  const navLinks=document.querySelectorAll('aside a');
+  navLinks.forEach(link=>{
+    link.addEventListener('click',()=>{
+      navLinks.forEach(l=>l.classList.remove('active'));
+      link.classList.add('active');
+      if(window.innerWidth<=768){sidebar.style.width='0';}
+    });
+  });
+
+  // Popups
+  const heart=document.getElementById('heart');
+  const lungs=document.getElementById('lungs');
+  const brain=document.getElementById('brain');
+  const heartPopup=document.getElementById('heartPopup');
+  const lungsPopup=document.getElementById('lungsPopup');
+  const brainPopup=document.getElementById('brainPopup');
+
+  function showPopup(popup){
+    popup.style.display='block';
+    popup.style.top='300px';
+    popup.style.left='50%';
+    popup.style.transform='translateX(-50%)';
+  }
+  function closePopup(id){document.getElementById(id).style.display='none';}
+
+  heart.addEventListener('click',()=>showPopup(heartPopup));
+  lungs.addEventListener('click',()=>showPopup(lungsPopup));
+  brain.addEventListener('click',()=>showPopup(brainPopup));
+</script>
+
+</body>
+</html>
